@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt die statische Datenschutz-Website (DE + EN) für Jakobs Apps."""
+"""Erzeugt die statische Datenschutz-Website (DE + EN, FR wo vorhanden) für Jakobs Apps."""
 import html, os, sys
 
 OUT = sys.argv[1]
@@ -112,6 +112,40 @@ APPS = [
     "extra_de": "Routen sind Vorschläge. Verkehrsregeln, Schilder und deine eigene Sicht gehen immer vor.",
     "extra_en": "Routes are suggestions. Traffic rules, signs and your own judgement always take priority.",
   },
+  {
+    "slug": "klarwahl", "name": "Klarwahl",
+    "stand_de": "14. Dezember 2026", "stand_en": "14 December 2026", "stand_fr": "14 décembre 2026",
+    "kurz_de": "Hilft dir bei einer Entscheidung: Optionen nach deinen eigenen Kriterien bewerten und vergleichen.",
+    "kurz_en": "Helps you make a decision: rate and compare options against your own criteria.",
+    "kurz_fr": "T’aide à prendre une décision : tu notes et compares des options selon tes propres critères.",
+    "daten_de": [
+      "<b>Deine Entscheidungen</b> (Titel, Optionen, Kriterien, Gewichte, Bewertungen): nur auf deinem Gerät, in einer Datei der App, geschützt durch den Dateischutz von iOS.",
+      "<b>Teilen und Import</b>: Eine Entscheidung verlässt dein Gerät nur, wenn du sie selbst über „Teilen“ als Datei weitergibst. Wohin sie geht, entscheidest du (z. B. AirDrop, Mail, Dateien). Beim Import liest die App nur die Datei, die du auswählst.",
+      "<b>„Schreib mir“</b>: Tippst du darauf, öffnet sich ein E-Mail-Entwurf in deiner Mail-App mit App-Version, iOS-Version und Gerätemodell. Du siehst den Entwurf und entscheidest, ob du ihn sendest.",
+      "<b>Einstellungen</b> (z. B. Bedienseite): nur auf deinem Gerät.",
+      "Die App braucht keine Berechtigungen (kein Standort, keine Kontakte, kein Kalender) und kein Konto.",
+    ],
+    "daten_en": [
+      "<b>Your decisions</b> (title, options, criteria, weights, ratings): stored on your device only, in a file of the app protected by iOS data protection.",
+      "<b>Sharing and import</b>: a decision leaves your device only if you share it yourself as a file via “Share”. You decide where it goes (e.g. AirDrop, Mail, Files). On import, the app reads only the file you pick.",
+      "<b>“Write to me”</b>: tapping it opens an email draft in your mail app with the app version, iOS version and device model. You see the draft and decide whether to send it.",
+      "<b>Settings</b> (e.g. which hand you use): stored on your device only.",
+      "The app needs no permissions (no location, contacts or calendar) and no account.",
+    ],
+    "daten_fr": [
+      "<b>Tes décisions</b> (titre, options, critères, poids, notes) : enregistrées uniquement sur ton appareil, dans un fichier de l’app protégé par la protection des données d’iOS.",
+      "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Partager ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
+      "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app Mail avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
+      "<b>Réglages</b> (par ex. la main utilisée) : enregistrés uniquement sur ton appareil.",
+      "L’app ne demande aucune autorisation (ni localisation, ni contacts, ni calendrier) et aucun compte.",
+    ],
+    "server_de": "Die App stellt keine Internetverbindung her: Sie sendet keine Daten an mich oder an Dritte. Keine Werbung, kein Tracking, keine Analyse-Werkzeuge.",
+    "server_en": "The app makes no internet connection: it sends no data to me or to third parties. No advertising, no tracking, no analytics.",
+    "server_fr": "L’app n’établit aucune connexion Internet : elle n’envoie aucune donnée ni à moi ni à des tiers. Pas de publicité, pas de pistage, pas d’outils d’analyse.",
+    "extra_de": "Klarwahl rechnet nur mit deinen eigenen Gewichten und Bewertungen. Die Rangfolge hilft beim Nachdenken; sie ist keine Empfehlung.",
+    "extra_en": "Klarwahl only calculates with your own weights and ratings. The ranking helps you think; it is not a recommendation.",
+    "extra_fr": "Klarwahl calcule uniquement avec tes propres poids et notes. Le classement t’aide à réfléchir ; ce n’est pas une recommandation.",
+  },
 ]
 
 CSS = """
@@ -131,8 +165,33 @@ def page(title, lang, body):
 <body><main>{body}</main></body></html>
 """
 
+def app_page_fr(a):
+    tf = "https://www.apple.com/legal/privacy/data/fr/test-flight/"
+    li = "".join(f"<li>{x}</li>" for x in a["daten_fr"])
+    extra = a.get("extra_fr", "")
+    body = f"""<nav><a href="index.html">← Toutes les apps</a><a class="lang" href="{a['slug']}.html">Deutsch</a><a class="lang" href="{a['slug']}-en.html">English</a></nav>
+<h1>Politique de confidentialité de {a['name']}</h1>
+<p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_EN)}</p>
+<p>{a['kurz_fr']}</p>
+<h2>Responsable du traitement</h2>
+<p>{NAME}<br>E-mail : <a href="mailto:{MAIL}">{MAIL}</a></p>
+<h2>Données traitées par l’app</h2>
+<ul>{li}</ul>
+<h2>Serveurs et services tiers</h2>
+<p>{a['server_fr']}</p>
+<h2>Phase de test via TestFlight</h2>
+<p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app et je les supprime à la fin de la phase de test ou lorsque tu arrêtes d’y participer.</p>
+<h2>Base juridique</h2>
+<p>Le traitement sur ton appareil a lieu parce que tu utilises l’app. Pour les données TestFlight, la base juridique est ton intérêt et mon intérêt légitime à un test qui fonctionne (art. 6, par. 1, points b et f du RGPD).</p>
+<h2>Tes droits</h2>
+<p>Tu as le droit d’accès, de rectification, d’effacement, de limitation du traitement, de portabilité des données et d’opposition (art. 15 à 21 du RGPD). Il suffit de m’écrire un e-mail. Tu peux aussi introduire une réclamation auprès d’une autorité de protection des données. Les données enregistrées uniquement sur ton appareil sont supprimées quand tu supprimes l’app.</p>
+{f'<h2>Remarque</h2><p>{extra}</p>' if extra else ''}
+<footer class="muted">Questions sur la confidentialité : <a href="mailto:{MAIL}">{MAIL}</a></footer>"""
+    return page(f"Confidentialité – {a['name']}", "fr", body)
+
 def app_page(a, lang):
     de = lang == "de"
+    fr_link = (f'<a class="lang" href="{a["slug"]}-fr.html">Français</a>' if "daten_fr" in a else "")
     other = f"{a['slug']}-en.html" if de else f"{a['slug']}.html"
     t = f"Datenschutz – {a['name']}" if de else f"Privacy policy – {a['name']}"
     li = "".join(f"<li>{x}</li>" for x in (a["daten_de"] if de else a["daten_en"]))
@@ -140,9 +199,9 @@ def app_page(a, lang):
     tf = ("https://www.apple.com/legal/privacy/data/de/test-flight/" if de
           else "https://www.apple.com/legal/privacy/data/en/test-flight/")
     if de:
-        body = f"""<nav><a href="index.html">← Alle Apps</a><a class="lang" href="{other}">English</a></nav>
+        body = f"""<nav><a href="index.html">← Alle Apps</a>{fr_link}<a class="lang" href="{other}">English</a></nav>
 <h1>Datenschutzerklärung für {a['name']}</h1>
-<p class="muted">Stand: {STAND_DE}</p>
+<p class="muted">Stand: {a.get("stand_de", STAND_DE)}</p>
 <p>{a['kurz_de']}</p>
 <h2>Verantwortlicher</h2>
 <p>{NAME}<br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a></p>
@@ -159,9 +218,9 @@ def app_page(a, lang):
 {f'<h2>Hinweis</h2><p>{extra}</p>' if extra else ''}
 <footer class="muted">Fragen zum Datenschutz: <a href="mailto:{MAIL}">{MAIL}</a></footer>"""
     else:
-        body = f"""<nav><a href="index.html">← All apps</a><a class="lang" href="{other}">Deutsch</a></nav>
+        body = f"""<nav><a href="index.html">← All apps</a>{fr_link}<a class="lang" href="{other}">Deutsch</a></nav>
 <h1>Privacy policy for {a['name']}</h1>
-<p class="muted">Last updated: {STAND_EN}</p>
+<p class="muted">Last updated: {a.get("stand_en", STAND_EN)}</p>
 <p>{a['kurz_en']}</p>
 <h2>Controller</h2>
 <p>{NAME}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p>
@@ -181,7 +240,7 @@ def app_page(a, lang):
 
 os.makedirs(OUT, exist_ok=True)
 items = "".join(
-    f'<li><b>{a["name"]}</b> – {a["kurz_de"]}<br><a href="{a["slug"]}.html">Datenschutz (Deutsch)</a> · <a href="{a["slug"]}-en.html">Privacy policy (English)</a></li>'
+    f'<li><b>{a["name"]}</b> – {a["kurz_de"]}<br><a href="{a["slug"]}.html">Datenschutz (Deutsch)</a> · <a href="{a["slug"]}-en.html">Privacy policy (English)</a>' + (f' · <a href="{a["slug"]}-fr.html">Confidentialité (français)</a>' if "daten_fr" in a else "") + '</li>'
     for a in APPS)
 index = page("Apps von Jakob Schmitt – Datenschutz", "de", f"""<h1>Apps von Jakob Schmitt</h1>
 <p>Datenschutzerklärungen für meine Apps in der Testphase. <span class="muted">Privacy policies for my apps in testing.</span></p>
@@ -191,6 +250,8 @@ open(os.path.join(OUT, "index.html"), "w").write(index)
 for a in APPS:
     open(os.path.join(OUT, f"{a['slug']}.html"), "w").write(app_page(a, "de"))
     open(os.path.join(OUT, f"{a['slug']}-en.html"), "w").write(app_page(a, "en"))
+    if "daten_fr" in a:
+        open(os.path.join(OUT, f"{a['slug']}-fr.html"), "w").write(app_page_fr(a))
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 open(os.path.join(OUT, "README.md"), "w").write("# apps-datenschutz\n\nDatenschutzerklärungen (DE/EN) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.\n")
 print("ok", len(APPS))
