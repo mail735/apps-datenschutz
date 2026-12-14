@@ -117,25 +117,25 @@ APPS = [
     "stand_de": "14. Dezember 2026", "stand_en": "14 December 2026", "stand_fr": "14 décembre 2026",
     "kurz_de": "Hilft dir bei einer Entscheidung: Optionen nach deinen eigenen Kriterien bewerten und vergleichen.",
     "kurz_en": "Helps you make a decision: rate and compare options against your own criteria.",
-    "kurz_fr": "T’aide à prendre une décision : tu notes et compares des options selon tes propres critères.",
+    "kurz_fr": "T’aide à prendre une décision : tu évalues et compares des options selon tes propres critères.",
     "daten_de": [
       "<b>Deine Entscheidungen</b> (Titel, Optionen, Kriterien, Gewichte, Bewertungen): auf deinem Gerät, in einer Datei der App, geschützt durch den Dateischutz von iOS. Hast du Geräte-Backups eingeschaltet (iCloud oder Computer), ist diese Datei wie die Daten anderer Apps darin enthalten; ich habe darauf keinen Zugriff.",
-      "<b>Teilen und Import</b>: Eine Entscheidung verlässt dein Gerät nur, wenn du sie selbst über „Exportieren“ oder „Alle exportieren“ als Datei weitergibst. Wohin sie geht, entscheidest du (z. B. AirDrop, Mail, Dateien). Beim Import liest die App nur die Datei, die du auswählst.",
+      "<b>Teilen und Import</b>: Eine Entscheidung verlässt dein Gerät nur, wenn du sie selbst über „Exportieren“, „Alle exportieren“ oder – nach beschädigten Daten – „Zur Seite gelegte Datei teilen“ als Datei weitergibst. Wohin sie geht, entscheidest du (z. B. AirDrop, Mail, Dateien). Beim Import liest die App nur die Datei, die du auswählst.",
       "<b>„Schreib mir“</b>: Tippst du darauf, öffnet sich ein E-Mail-Entwurf in deiner Mail-App mit App-Version, iOS-Version und Gerätemodell. Du siehst den Entwurf und entscheidest, ob du ihn sendest.",
       "<b>App-Zustand</b> (nur der Vermerk, ob die Einführung beim ersten Start schon gezeigt wurde): nur auf deinem Gerät.",
       "Die App braucht keine Berechtigungen (kein Standort, keine Kontakte, kein Kalender) und kein Konto.",
     ],
     "daten_en": [
       "<b>Your decisions</b> (title, options, criteria, importance, ratings): stored on your device, in a file of the app protected by iOS data protection. If you have device backups turned on (iCloud or computer), this file is included like other apps’ data; I have no access to it.",
-      "<b>Sharing and import</b>: a decision leaves your device only if you share it yourself as a file via “Export” or “Export All”. You decide where it goes (e.g. AirDrop, Mail, Files). On import, the app reads only the file you pick.",
+      "<b>Sharing and import</b>: a decision leaves your device only if you share it yourself as a file via “Export”, “Export All” or, after damaged data, “Share Set-Aside File”. You decide where it goes (e.g. AirDrop, Mail, Files). On import, the app reads only the file you pick.",
       "<b>“Write to Me”</b>: tapping it opens an email draft in your mail app with the app version, iOS version and device model. You see the draft and decide whether to send it.",
       "<b>App state</b> (only whether the first-launch intro has already been shown): stored on your device only.",
       "The app needs no permissions (no location, contacts or calendar) and no account.",
     ],
     "daten_fr": [
       "<b>Tes décisions</b> (titre, options, critères, importance, notes) : enregistrées sur ton appareil, dans un fichier de l’app protégé par la protection des données d’iOS. Si tu as activé les sauvegardes de l’appareil (iCloud ou ordinateur), ce fichier y est inclus comme les données des autres apps ; je n’y ai pas accès.",
-      "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Exporter » ou « Tout exporter ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
-      "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app Mail avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
+      "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Exporter », « Tout exporter » ou, après des données endommagées, « Partager le fichier mis de côté ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
+      "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app de messagerie avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
       "<b>État de l’app</b> (uniquement le repère indiquant si l’introduction a déjà été affichée) : enregistré uniquement sur ton appareil.",
       "L’app ne demande aucune autorisation (ni localisation, ni contacts, ni calendrier) et aucun compte.",
     ],
@@ -155,7 +155,7 @@ CSS = """
 main{max-width:720px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .4em}
 h2{font-size:1.15rem;margin:1.8em 0 .4em}a{color:var(--link)}.muted{color:var(--muted);font-size:.92rem}
 ul{padding-left:1.2em}li{margin:.35em 0}nav{font-size:.92rem;margin-bottom:1.2em}nav a{margin-right:.8em}
-.apps li{margin:.7em 0}.lang{float:right}footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em}
+.apps li{margin:.7em 0}.lang{float:right;margin-left:.8em}footer{margin-top:3em;border-top:1px solid var(--line);padding-top:1em}
 """
 
 def page(title, lang, body):
@@ -171,7 +171,7 @@ def app_page_fr(a):
     extra = a.get("extra_fr", "")
     body = f"""<nav><a href="index.html">← Toutes les apps</a><a class="lang" href="{a['slug']}.html">Deutsch</a><a class="lang" href="{a['slug']}-en.html">English</a></nav>
 <h1>Politique de confidentialité de {a['name']}</h1>
-<p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_EN)}</p>
+<p class="muted">Dernière mise à jour : {a["stand_fr"]}</p>
 <p>{a['kurz_fr']}</p>
 <h2>Responsable du traitement</h2>
 <p>{NAME}<br>E-mail : <a href="mailto:{MAIL}">{MAIL}</a></p>
@@ -246,12 +246,12 @@ index = page("Apps von Jakob Schmitt – Datenschutz", "de", f"""<h1>Apps von Ja
 <p>Datenschutzerklärungen für meine Apps in der Testphase. <span class="muted">Privacy policies for my apps in testing.</span></p>
 <ul class="apps">{items}</ul>
 <footer class="muted">Kontakt / Contact: {NAME} · <a href="mailto:{MAIL}">{MAIL}</a> · Stand / Last updated: {STAND_DE}</footer>""")
-open(os.path.join(OUT, "index.html"), "w").write(index)
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(index)
 for a in APPS:
-    open(os.path.join(OUT, f"{a['slug']}.html"), "w").write(app_page(a, "de"))
-    open(os.path.join(OUT, f"{a['slug']}-en.html"), "w").write(app_page(a, "en"))
+    open(os.path.join(OUT, f"{a['slug']}.html"), "w", encoding="utf-8").write(app_page(a, "de"))
+    open(os.path.join(OUT, f"{a['slug']}-en.html"), "w", encoding="utf-8").write(app_page(a, "en"))
     if "daten_fr" in a:
-        open(os.path.join(OUT, f"{a['slug']}-fr.html"), "w").write(app_page_fr(a))
-open(os.path.join(OUT, ".nojekyll"), "w").write("")
-open(os.path.join(OUT, "README.md"), "w").write("# apps-datenschutz\n\nDatenschutzerklärungen (DE/EN, FR wo vorhanden) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.\n")
+        open(os.path.join(OUT, f"{a['slug']}-fr.html"), "w", encoding="utf-8").write(app_page_fr(a))
+open(os.path.join(OUT, ".nojekyll"), "w", encoding="utf-8").write("")
+open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write("# apps-datenschutz\n\nDatenschutzerklärungen (DE/EN, FR wo vorhanden) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.\n")
 print("ok", len(APPS))
