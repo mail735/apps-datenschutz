@@ -1,3 +1,3 @@
 # apps-datenschutz
 
-Datenschutzerklärungen (DE/EN) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.
+Datenschutzerklärungen (DE/EN, FR wo vorhanden) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.

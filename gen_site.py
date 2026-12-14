@@ -117,34 +117,34 @@ APPS = [
     "stand_de": "14. Dezember 2026", "stand_en": "14 December 2026", "stand_fr": "14 décembre 2026",
     "kurz_de": "Hilft dir bei einer Entscheidung: Optionen nach deinen eigenen Kriterien bewerten und vergleichen.",
     "kurz_en": "Helps you make a decision: rate and compare options against your own criteria.",
-    "kurz_fr": "T’aide à prendre une décision : tu notes et compares des options selon tes propres critères.",
+    "kurz_fr": "T’aide à prendre une décision : tu notes et compares des options selon tes propres critères.",
     "daten_de": [
       "<b>Deine Entscheidungen</b> (Titel, Optionen, Kriterien, Gewichte, Bewertungen): auf deinem Gerät, in einer Datei der App, geschützt durch den Dateischutz von iOS. Hast du Geräte-Backups eingeschaltet (iCloud oder Computer), ist diese Datei wie die Daten anderer Apps darin enthalten; ich habe darauf keinen Zugriff.",
-      "<b>Teilen und Import</b>: Eine Entscheidung verlässt dein Gerät nur, wenn du sie selbst über „Teilen“ als Datei weitergibst. Wohin sie geht, entscheidest du (z. B. AirDrop, Mail, Dateien). Beim Import liest die App nur die Datei, die du auswählst.",
+      "<b>Teilen und Import</b>: Eine Entscheidung verlässt dein Gerät nur, wenn du sie selbst über „Exportieren“ oder „Alle exportieren“ als Datei weitergibst. Wohin sie geht, entscheidest du (z. B. AirDrop, Mail, Dateien). Beim Import liest die App nur die Datei, die du auswählst.",
       "<b>„Schreib mir“</b>: Tippst du darauf, öffnet sich ein E-Mail-Entwurf in deiner Mail-App mit App-Version, iOS-Version und Gerätemodell. Du siehst den Entwurf und entscheidest, ob du ihn sendest.",
-      "<b>Einstellungen</b> (z. B. Bedienseite): nur auf deinem Gerät.",
+      "<b>App-Zustand</b> (nur der Vermerk, ob die Einführung beim ersten Start schon gezeigt wurde): nur auf deinem Gerät.",
       "Die App braucht keine Berechtigungen (kein Standort, keine Kontakte, kein Kalender) und kein Konto.",
     ],
     "daten_en": [
-      "<b>Your decisions</b> (title, options, criteria, weights, ratings): stored on your device, in a file of the app protected by iOS data protection. If you have device backups turned on (iCloud or computer), this file is included like other apps’ data; I have no access to it.",
-      "<b>Sharing and import</b>: a decision leaves your device only if you share it yourself as a file via “Share”. You decide where it goes (e.g. AirDrop, Mail, Files). On import, the app reads only the file you pick.",
-      "<b>“Write to me”</b>: tapping it opens an email draft in your mail app with the app version, iOS version and device model. You see the draft and decide whether to send it.",
-      "<b>Settings</b> (e.g. which hand you use): stored on your device only.",
+      "<b>Your decisions</b> (title, options, criteria, importance, ratings): stored on your device, in a file of the app protected by iOS data protection. If you have device backups turned on (iCloud or computer), this file is included like other apps’ data; I have no access to it.",
+      "<b>Sharing and import</b>: a decision leaves your device only if you share it yourself as a file via “Export” or “Export All”. You decide where it goes (e.g. AirDrop, Mail, Files). On import, the app reads only the file you pick.",
+      "<b>“Write to Me”</b>: tapping it opens an email draft in your mail app with the app version, iOS version and device model. You see the draft and decide whether to send it.",
+      "<b>App state</b> (only whether the first-launch intro has already been shown): stored on your device only.",
       "The app needs no permissions (no location, contacts or calendar) and no account.",
     ],
     "daten_fr": [
-      "<b>Tes décisions</b> (titre, options, critères, poids, notes) : enregistrées sur ton appareil, dans un fichier de l’app protégé par la protection des données d’iOS. Si tu as activé les sauvegardes de l’appareil (iCloud ou ordinateur), ce fichier y est inclus comme les données des autres apps ; je n’y ai pas accès.",
-      "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Partager ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
-      "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app Mail avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
-      "<b>Réglages</b> (par ex. la main utilisée) : enregistrés uniquement sur ton appareil.",
+      "<b>Tes décisions</b> (titre, options, critères, importance, notes) : enregistrées sur ton appareil, dans un fichier de l’app protégé par la protection des données d’iOS. Si tu as activé les sauvegardes de l’appareil (iCloud ou ordinateur), ce fichier y est inclus comme les données des autres apps ; je n’y ai pas accès.",
+      "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Exporter » ou « Tout exporter ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
+      "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app Mail avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
+      "<b>État de l’app</b> (uniquement le repère indiquant si l’introduction a déjà été affichée) : enregistré uniquement sur ton appareil.",
       "L’app ne demande aucune autorisation (ni localisation, ni contacts, ni calendrier) et aucun compte.",
     ],
     "server_de": "Die App stellt keine Internetverbindung her: Sie sendet keine Daten an mich oder an Dritte. Keine Werbung, kein Tracking, keine Analyse-Werkzeuge.",
     "server_en": "The app makes no internet connection: it sends no data to me or to third parties. No advertising, no tracking, no analytics.",
-    "server_fr": "L’app n’établit aucune connexion Internet : elle n’envoie aucune donnée ni à moi ni à des tiers. Pas de publicité, pas de pistage, pas d’outils d’analyse.",
+    "server_fr": "L’app n’établit aucune connexion Internet : elle n’envoie aucune donnée ni à moi ni à des tiers. Pas de publicité, pas de pistage, pas d’outils d’analyse.",
     "extra_de": "Klarwahl rechnet nur mit deinen eigenen Gewichten und Bewertungen. Die Rangfolge hilft beim Nachdenken; sie ist keine Empfehlung.",
-    "extra_en": "Klarwahl only calculates with your own weights and ratings. The ranking helps you think; it is not a recommendation.",
-    "extra_fr": "Klarwahl calcule uniquement avec tes propres poids et notes. Le classement t’aide à réfléchir ; ce n’est pas une recommandation.",
+    "extra_en": "Klarwahl only calculates with your own importance settings and ratings. The ranking helps you think; it is not a recommendation.",
+    "extra_fr": "Klarwahl calcule uniquement avec tes propres réglages d’importance et notes. Le classement t’aide à réfléchir ; ce n’est pas une recommandation.",
   },
 ]
 
@@ -171,22 +171,22 @@ def app_page_fr(a):
     extra = a.get("extra_fr", "")
     body = f"""<nav><a href="index.html">← Toutes les apps</a><a class="lang" href="{a['slug']}.html">Deutsch</a><a class="lang" href="{a['slug']}-en.html">English</a></nav>
 <h1>Politique de confidentialité de {a['name']}</h1>
-<p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_EN)}</p>
+<p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_EN)}</p>
 <p>{a['kurz_fr']}</p>
 <h2>Responsable du traitement</h2>
-<p>{NAME}<br>E-mail : <a href="mailto:{MAIL}">{MAIL}</a></p>
+<p>{NAME}<br>E-mail : <a href="mailto:{MAIL}">{MAIL}</a></p>
 <h2>Données traitées par l’app</h2>
 <ul>{li}</ul>
 <h2>Serveurs et services tiers</h2>
 <p>{a['server_fr']}</p>
 <h2>Phase de test via TestFlight</h2>
-<p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app et je les supprime à la fin de la phase de test ou lorsque tu arrêtes d’y participer.</p>
+<p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app et je les supprime à la fin de la phase de test ou lorsque tu arrêtes d’y participer.</p>
 <h2>Base juridique</h2>
 <p>Le traitement sur ton appareil a lieu parce que tu utilises l’app. Pour les données TestFlight, la base juridique est ton intérêt et mon intérêt légitime à un test qui fonctionne (art. 6, par. 1, points b et f du RGPD).</p>
 <h2>Tes droits</h2>
 <p>Tu as le droit d’accès, de rectification, d’effacement, de limitation du traitement, de portabilité des données et d’opposition (art. 15 à 21 du RGPD). Il suffit de m’écrire un e-mail. Tu peux aussi introduire une réclamation auprès d’une autorité de protection des données. Les données enregistrées uniquement sur ton appareil sont supprimées quand tu supprimes l’app.</p>
 {f'<h2>Remarque</h2><p>{extra}</p>' if extra else ''}
-<footer class="muted">Questions sur la confidentialité : <a href="mailto:{MAIL}">{MAIL}</a></footer>"""
+<footer class="muted">Questions sur la confidentialité : <a href="mailto:{MAIL}">{MAIL}</a></footer>"""
     return page(f"Confidentialité – {a['name']}", "fr", body)
 
 def app_page(a, lang):
@@ -253,5 +253,5 @@ for a in APPS:
     if "daten_fr" in a:
         open(os.path.join(OUT, f"{a['slug']}-fr.html"), "w").write(app_page_fr(a))
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
-open(os.path.join(OUT, "README.md"), "w").write("# apps-datenschutz\n\nDatenschutzerklärungen (DE/EN) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.\n")
+open(os.path.join(OUT, "README.md"), "w").write("# apps-datenschutz\n\nDatenschutzerklärungen (DE/EN, FR wo vorhanden) für Apps von Jakob Schmitt. Erzeugt mit `gen_site.py`.\n")
 print("ok", len(APPS))
