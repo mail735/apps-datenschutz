@@ -141,7 +141,7 @@ APPS = [
       "<b>Partage et import</b> : une décision ne quitte ton appareil que si tu la partages toi-même sous forme de fichier via « Exporter », « Tout exporter » ou, après des données endommagées, « Partager le fichier mis de côté ». C’est toi qui choisis où elle va (par ex. AirDrop, Mail, Fichiers). À l’import, l’app lit uniquement le fichier que tu choisis.",
       "<b>« Écris-moi »</b> : si tu touches ce bouton, un brouillon d’e-mail s’ouvre dans ton app de messagerie avec la version de l’app, la version d’iOS et le modèle de l’appareil. Tu vois le brouillon et décides de l’envoyer ou non.",
       "<b>État de l’app</b> (uniquement le repère indiquant si l’introduction a déjà été affichée) : enregistré uniquement sur ton appareil.",
-      "L’app ne demande aucune autorisation (ni localisation, ni contacts, ni calendrier) et aucun compte.",
+      "L’app ne demande aucune autorisation (ni localisation, ni contacts, ni calendrier) ni aucun compte.",
     ],
     "server_de": "Die App stellt keine Internetverbindung her: Sie sendet keine Daten an mich oder an Dritte. Keine Werbung, kein Tracking, keine Analyse-Werkzeuge.",
     "server_en": "The app makes no internet connection: it sends no data to me or to third parties. No advertising, no tracking, no analytics.",
@@ -173,7 +173,7 @@ def app_page_fr(a):
     tf = "https://www.apple.com/legal/privacy/data/fr/test-flight/"
     li = "".join(f"<li>{x}</li>" for x in a["daten_fr"])
     extra = a.get("extra_fr", "")
-    body = f"""<nav><a href="index.html">← Toutes les apps</a><a class="lang" href="{a['slug']}.html">Deutsch</a><a class="lang" href="{a['slug']}-en.html">English</a></nav>
+    body = f"""<nav><a href="index.html">← Toutes les apps</a><span class="lang"><a href="{a['slug']}.html">Deutsch</a><a href="{a['slug']}-en.html">English</a></span></nav>
 <h1>Politique de confidentialité de {a['name']}</h1>
 <p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_FR)}</p>
 <p>{a['kurz_fr']}</p>
@@ -195,7 +195,12 @@ def app_page_fr(a):
 
 def app_page(a, lang):
     de = lang == "de"
-    fr_link = (f'<a class="lang" href="{a["slug"]}-fr.html">Français</a>' if "daten_fr" in a else "")
+    # Mehrere Sprachlinks in EINEM rechts schwebenden Block: Lese- und Tab-Reihenfolge = Anzeige-Reihenfolge.
+    def langs(other, label):
+        if "daten_fr" not in a:
+            return f'<a class="lang" href="{other}">{label}</a>'
+        return f'<span class="lang"><a href="{a["slug"]}-fr.html">Français</a><a href="{other}">{label}</a></span>'
+
     other = f"{a['slug']}-en.html" if de else f"{a['slug']}.html"
     t = f"Datenschutz – {a['name']}" if de else f"Privacy policy – {a['name']}"
     li = "".join(f"<li>{x}</li>" for x in (a["daten_de"] if de else a["daten_en"]))
@@ -203,7 +208,7 @@ def app_page(a, lang):
     tf = ("https://www.apple.com/legal/privacy/data/de/test-flight/" if de
           else "https://www.apple.com/legal/privacy/data/en/test-flight/")
     if de:
-        body = f"""<nav><a href="index.html">← Alle Apps</a>{fr_link}<a class="lang" href="{other}">English</a></nav>
+        body = f"""<nav><a href="index.html">← Alle Apps</a>{langs(other, "English")}</nav>
 <h1>Datenschutzerklärung für {a['name']}</h1>
 <p class="muted">Stand: {a.get("stand_de", STAND_DE)}</p>
 <p>{a['kurz_de']}</p>
@@ -222,7 +227,7 @@ def app_page(a, lang):
 {f'<h2>Hinweis</h2><p>{extra}</p>' if extra else ''}
 <footer class="muted">Fragen zum Datenschutz: <a href="mailto:{MAIL}">{MAIL}</a></footer>"""
     else:
-        body = f"""<nav><a href="index.html">← All apps</a>{fr_link}<a class="lang" href="{other}">Deutsch</a></nav>
+        body = f"""<nav><a href="index.html">← All apps</a>{langs(other, "Deutsch")}</nav>
 <h1>Privacy policy for {a['name']}</h1>
 <p class="muted">Last updated: {a.get("stand_en", STAND_EN)}</p>
 <p>{a['kurz_en']}</p>
