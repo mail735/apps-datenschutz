@@ -7,6 +7,10 @@ MAIL = "mail@jakobschmitt.com"
 NAME = "Jakob Schmitt"
 STAND_DE = "3. Dezember 2026"
 STAND_EN = "3 December 2026"
+STAND_FR = "3 décembre 2026"
+# Stand der Übersicht: neuester Eintrag einer App (index.html ändert sich mit jeder neuen App).
+INDEX_STAND_DE = "14. Dezember 2026"
+INDEX_STAND_EN = "14 December 2026"
 
 APPS = [
   {
@@ -171,7 +175,7 @@ def app_page_fr(a):
     extra = a.get("extra_fr", "")
     body = f"""<nav><a href="index.html">← Toutes les apps</a><a class="lang" href="{a['slug']}.html">Deutsch</a><a class="lang" href="{a['slug']}-en.html">English</a></nav>
 <h1>Politique de confidentialité de {a['name']}</h1>
-<p class="muted">Dernière mise à jour : {a["stand_fr"]}</p>
+<p class="muted">Dernière mise à jour : {a.get("stand_fr", STAND_FR)}</p>
 <p>{a['kurz_fr']}</p>
 <h2>Responsable du traitement</h2>
 <p>{NAME}<br>E-mail : <a href="mailto:{MAIL}">{MAIL}</a></p>
@@ -182,7 +186,7 @@ def app_page_fr(a):
 <h2>Phase de test via TestFlight</h2>
 <p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app et je les supprime à la fin de la phase de test ou lorsque tu arrêtes d’y participer.</p>
 <h2>Base juridique</h2>
-<p>Le traitement sur ton appareil a lieu parce que tu utilises l’app. Pour les données TestFlight, la base juridique est ton intérêt et mon intérêt légitime à un test qui fonctionne (art. 6, par. 1, points b et f du RGPD).</p>
+<p>Le traitement sur ton appareil a lieu parce que tu utilises l’app. Pour les données TestFlight, la base juridique est ta participation au test (art. 6, par. 1, point b du RGPD) et mon intérêt légitime au bon déroulement des tests (art. 6, par. 1, point f du RGPD).</p>
 <h2>Tes droits</h2>
 <p>Tu as le droit d’accès, de rectification, d’effacement, de limitation du traitement, de portabilité des données et d’opposition (art. 15 à 21 du RGPD). Il suffit de m’écrire un e-mail. Tu peux aussi introduire une réclamation auprès d’une autorité de protection des données. Les données enregistrées uniquement sur ton appareil sont supprimées quand tu supprimes l’app.</p>
 {f'<h2>Remarque</h2><p>{extra}</p>' if extra else ''}
@@ -245,7 +249,7 @@ items = "".join(
 index = page("Apps von Jakob Schmitt – Datenschutz", "de", f"""<h1>Apps von Jakob Schmitt</h1>
 <p>Datenschutzerklärungen für meine Apps in der Testphase. <span class="muted">Privacy policies for my apps in testing.</span></p>
 <ul class="apps">{items}</ul>
-<footer class="muted">Kontakt / Contact: {NAME} · <a href="mailto:{MAIL}">{MAIL}</a> · Stand / Last updated: {STAND_DE}</footer>""")
+<footer class="muted">Kontakt / Contact: {NAME} · <a href="mailto:{MAIL}">{MAIL}</a> · Stand: {INDEX_STAND_DE} · Last updated: {INDEX_STAND_EN}</footer>""")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(index)
 for a in APPS:
     open(os.path.join(OUT, f"{a['slug']}.html"), "w", encoding="utf-8").write(app_page(a, "de"))
