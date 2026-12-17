@@ -117,8 +117,8 @@ APPS = [
     "extra_en": "Routes are suggestions. Traffic rules, signs and your own judgement always take priority.",
   },
   {
-    "slug": "klarwahl", "name": "Klarwahl",
-    "stand_de": "14. Dezember 2026", "stand_en": "14 December 2026", "stand_fr": "14 décembre 2026",
+    "slug": "weggabel", "name": "Weggabel",
+    "stand_de": "17. Dezember 2026", "stand_en": "17 December 2026", "stand_fr": "17 décembre 2026",
     "kurz_de": "Hilft dir bei einer Entscheidung: Optionen nach deinen eigenen Kriterien bewerten und vergleichen.",
     "kurz_en": "Helps you make a decision: rate and compare options against your own criteria.",
     "kurz_fr": "T’aide à prendre une décision : tu évalues et compares des options selon tes propres critères.",
@@ -146,9 +146,9 @@ APPS = [
     "server_de": "Die App stellt keine Internetverbindung her: Sie sendet keine Daten an mich oder an Dritte. Keine Werbung, kein Tracking, keine Analyse-Werkzeuge.",
     "server_en": "The app makes no internet connection: it sends no data to me or to third parties. No advertising, no tracking, no analytics.",
     "server_fr": "L’app n’établit aucune connexion Internet : elle n’envoie aucune donnée ni à moi ni à des tiers. Pas de publicité, pas de pistage, pas d’outils d’analyse.",
-    "extra_de": "Klarwahl rechnet nur mit deinen eigenen Gewichten und Bewertungen. Die Rangfolge hilft beim Nachdenken; sie ist keine Empfehlung.",
-    "extra_en": "Klarwahl only calculates with your own importance settings and ratings. The ranking helps you think; it is not a recommendation.",
-    "extra_fr": "Klarwahl calcule uniquement avec tes propres réglages d’importance et notes. Le classement t’aide à réfléchir ; ce n’est pas une recommandation.",
+    "extra_de": "Weggabel rechnet nur mit deinen eigenen Gewichten und Bewertungen. Die Rangfolge hilft beim Nachdenken; sie ist keine Empfehlung.",
+    "extra_en": "Weggabel only calculates with your own importance settings and ratings. The ranking helps you think; it is not a recommendation.",
+    "extra_fr": "Weggabel calcule uniquement avec tes propres réglages d’importance et notes. Le classement t’aide à réfléchir ; ce n’est pas une recommandation.",
   },
 ]
 
