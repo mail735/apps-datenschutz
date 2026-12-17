@@ -5,9 +5,9 @@ import html, os, sys
 OUT = sys.argv[1]
 MAIL = "mail@jakobschmitt.com"
 NAME = "Jakob Schmitt"
-STAND_DE = "3. Dezember 2026"
-STAND_EN = "3 December 2026"
-STAND_FR = "3 décembre 2026"
+STAND_DE = "17. Dezember 2026"
+STAND_EN = "17 December 2026"
+STAND_FR = "17 décembre 2026"
 # Stand der Übersicht: neuester Eintrag einer App (index.html ändert sich mit jeder neuen App).
 INDEX_STAND_DE = "14. Dezember 2026"
 INDEX_STAND_EN = "14 December 2026"
@@ -184,7 +184,7 @@ def app_page_fr(a):
 <h2>Serveurs et services tiers</h2>
 <p>{a['server_fr']}</p>
 <h2>Phase de test via TestFlight</h2>
-<p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app et je les supprime à la fin de la phase de test ou lorsque tu arrêtes d’y participer.</p>
+<p>L’app est actuellement distribuée via TestFlight d’Apple à des testeuses et testeurs invités. Si tu acceptes une invitation, Apple me transmet ton nom et ton adresse e-mail (que j’ai indiqués pour l’invitation) ainsi que les informations qu’Apple communique aux développeurs, par exemple le modèle de l’appareil, la version du système, des données d’installation et de session, des rapports de plantage et les commentaires que tu envoies toi-même. Apple traite ces données selon sa propre politique : <a href="{tf}">TestFlight et confidentialité (Apple)</a>. J’utilise ces informations uniquement pour tester et améliorer l’app. Je les conserve tant que tu fais partie du groupe de test et je les supprime dès que je n’ai plus besoin de testeurs pour cette app ou que tu arrêtes d’y participer. Tu peux arrêter à tout moment : un court e-mail suffit, ou supprime l’app dans TestFlight.</p>
 <h2>Base juridique</h2>
 <p>Le traitement sur ton appareil a lieu parce que tu utilises l’app. Pour les données TestFlight, la base juridique est ta participation au test (art. 6, par. 1, point b du RGPD) et mon intérêt légitime au bon déroulement des tests (art. 6, par. 1, point f du RGPD).</p>
 <h2>Tes droits</h2>
@@ -219,7 +219,7 @@ def app_page(a, lang):
 <h2>Server und Drittdienste</h2>
 <p>{a['server_de']}</p>
 <h2>Testphase über TestFlight</h2>
-<p>Die App wird derzeit über Apples TestFlight an eingeladene Testerinnen und Tester verteilt. Wenn du eine Einladung annimmst, erhalte ich von Apple deinen Namen und deine E-Mail-Adresse (die ich für die Einladung angegeben habe) sowie Angaben, die Apple an Entwickler weitergibt, zum Beispiel Gerätemodell, Systemversion, Installations- und Sitzungsdaten, Absturzberichte und Feedback, das du selbst sendest. Apple verarbeitet diese Daten nach eigener Erklärung: <a href="{tf}">TestFlight und Datenschutz (Apple)</a>. Ich nutze diese Angaben nur, um die App zu testen und zu verbessern, und lösche sie, wenn die Testphase endet oder du die Teilnahme beendest.</p>
+<p>Die App wird derzeit über Apples TestFlight an eingeladene Testerinnen und Tester verteilt. Wenn du eine Einladung annimmst, erhalte ich von Apple deinen Namen und deine E-Mail-Adresse (die ich für die Einladung angegeben habe) sowie Angaben, die Apple an Entwickler weitergibt, zum Beispiel Gerätemodell, Systemversion, Installations- und Sitzungsdaten, Absturzberichte und Feedback, das du selbst sendest. Apple verarbeitet diese Daten nach eigener Erklärung: <a href="{tf}">TestFlight und Datenschutz (Apple)</a>. Ich nutze diese Angaben nur, um die App zu testen und zu verbessern. Ich bewahre sie auf, solange du zum Testkreis gehörst, und lösche sie, sobald ich für diese App keine Tests mehr brauche oder du die Teilnahme beendest. Du kannst jederzeit aussteigen: Eine kurze E-Mail genügt, oder du löschst die App in TestFlight.</p>
 <h2>Rechtsgrundlage</h2>
 <p>Die Verarbeitung auf deinem Gerät geschieht, weil du die App nutzt. Für Daten aus TestFlight ist die Rechtsgrundlage dein Interesse und mein berechtigtes Interesse an einem funktionierenden Test (Art. 6 Abs. 1 lit. b und f DSGVO).</p>
 <h2>Deine Rechte</h2>
@@ -238,7 +238,7 @@ def app_page(a, lang):
 <h2>Servers and third-party services</h2>
 <p>{a['server_en']}</p>
 <h2>Testing via TestFlight</h2>
-<p>The app is currently distributed to invited testers via Apple's TestFlight. When you accept an invitation, Apple provides me with your name and email address (which I entered for the invitation) and information Apple shares with developers, such as device model, OS version, installation and session data, crash reports and feedback you send yourself. Apple processes this data according to its own policy: <a href="{tf}">TestFlight &amp; Privacy (Apple)</a>. I use this information only to test and improve the app and delete it when testing ends or you stop participating.</p>
+<p>The app is currently distributed to invited testers via Apple's TestFlight. When you accept an invitation, Apple provides me with your name and email address (which I entered for the invitation) and information Apple shares with developers, such as device model, OS version, installation and session data, crash reports and feedback you send yourself. Apple processes this data according to its own policy: <a href="{tf}">TestFlight &amp; Privacy (Apple)</a>. I use this information only to test and improve the app. I keep it while you are part of the test group and delete it once I no longer need testers for this app or you stop participating. You can leave at any time: a short email is enough, or remove the app in TestFlight.</p>
 <h2>Legal basis</h2>
 <p>Processing on your device happens because you use the app. For TestFlight data, the legal basis is your interest and my legitimate interest in a working test (Art. 6(1)(b) and (f) GDPR).</p>
 <h2>Your rights</h2>
